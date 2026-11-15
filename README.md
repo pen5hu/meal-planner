@@ -20,9 +20,10 @@
 ```text
 .
 ├── README.md                          # 本ドキュメント
-├── meal.schema.json                   # メニューデータのJSONスキーマ定義
 ├── rules.json                         # 献立作成・買い物リスト集計のルール設定
-├── meals/                             # 登録メニュー一覧のjsonを配置するディレクトリ（献立データ）
+├── meals/                             # 献立データとスキーマ定義を配置するディレクトリ
+│   ├── meal.schema.json               # メニューデータのJSONスキーマ定義
+│   └── meals.json                     # 登録メニュー一覧データ
 └── prompts/
     └── create-schedule-task.md        # 定期実行タスク用AIプロンプト定義
 ```
@@ -32,8 +33,8 @@
 ## 🚀 使い方
 
 ### 1. メニューを追加・編集する
-[`meals/*.json`](file:///Users/shunpei/ghq/github.com/pen5hu/meal-planner/meals/*.json) にレパートリーを追加します。  
-[`meal.schema.json`](file:///Users/shunpei/ghq/github.com/pen5hu/meal-planner/meal.schema.json) に準拠した形式で記述してください。
+[`meals/meals.json`](file:///Users/shunpei/ghq/github.com/pen5hu/meal-planner/meals/meals.json) にレパートリーを追加します。  
+[`meals/meal.schema.json`](file:///Users/shunpei/ghq/github.com/pen5hu/meal-planner/meals/meal.schema.json) に準拠した形式で記述してください。
 
 ### 2. ルールを調整する
 必要に応じて [`rules.json`](file:///Users/shunpei/ghq/github.com/pen5hu/meal-planner/rules.json) の設定値（計画日数や重複防止日数など）を変更します。

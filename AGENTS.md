@@ -11,13 +11,13 @@
 
 ## 2. ディレクトリ構成と各ファイルの役割
 
-- **[`meal.schema.json`](meal.schema.json)**
+- **[`meals/meal.schema.json`](meals/meal.schema.json)**
   - `meals/` 配下の各JSONファイルのデータ形式をバリデーションするための JSON Schema（Draft 2020-12）。
   - 各ファイル共通でルートは `{"meals": [...]}` 形式であり、各要素は `name` (string), `category` (string), `ingredients` (array of string) を必須とします。
 - **[`rules.json`](rules.json)**
   - 献立計画の日数、重複回避期間、食材の使い回し優先フラグ、買い物リスト集計方法などを定義した設定ファイル。
-- **`meals/` 配下のJSONファイル**
-  - 実際に献立生成で使用される料理データのマスター（将来的にジャンル別等で複数ファイルに分割される可能性があります）。
+- **`meals/meals.json`**
+  - 実際に献立生成で使用される料理データのマスター
 - **[`prompts/create-schedule-task.md`](prompts/create-schedule-task.md)**
   - スケジューラー（AIアシスタント）へ投入するシステムプロンプト。GitHubリポジトリの Raw URL を直接参照するよう構成されています。
 
@@ -25,9 +25,9 @@
 
 ## 3. データ構造仕様
 
-### 3.1 メニューデータ (`meals/` 配下)
+### 3.1 メニューデータ (`meals/meals.json`)
 
-[`meal.schema.json`](meal.schema.json) で定義されている構造に厳密に従う必要があります（分割された各JSONファイル共通）。
+[`meals/meal.schema.json`](meals/meal.schema.json) で定義されている構造に厳密に従う必要があります。
 
 #### フィールド仕様
 - `name` (string, 必須): 一意な料理名。
@@ -44,10 +44,10 @@ AIエージェントが本リポジトリで作業する際は、以下の原則
 
 ### 4.1 メニュー追加・編集時
 1. **スキーマ準拠の維持**:
-   - [`meal.schema.json`](meal.schema.json) の要件（`additionalProperties: false` 等）を破らないこと。
+   - [`meals/meal.schema.json`](meals/meal.schema.json) の要件（`additionalProperties: false` 等）を破らないこと。
    - `name`, `category`, `ingredients` の必須フィールドを必ず含めること。同じ `name` でメニューの重複登録を禁止します。
 2. **表記の統一**:
-   - 既存の材料名一覧（`meals/` 配下の各JSONファイル内）を確認し、同一の食材については表記揺れを避けて既存の表記に合わせること。
+   - 既存の材料名一覧（`meals/meals.json`）を確認し、同一の食材については表記揺れを避けて既存の表記に合わせること。
 3. **登録メニューの整合性**:
    - 重複するメニュー名がないか確認すること。
 

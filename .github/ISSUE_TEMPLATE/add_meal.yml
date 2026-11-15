@@ -1,0 +1,25 @@
+name: メニューの追加メモ
+description: 新しい料理メニューと材料をストック・追加するためのテンプレートです。
+title: "【メニュー追加】: "
+labels:
+  - "menu"
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 料理名
+      description: "追加したい料理名を入力してください"
+      placeholder: "例: 親子丼"
+    validations:
+      required: true
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: 材料
+      description: "必要な材料を入力してください（改行またはカンマ区切り）"
+      placeholder: |
+        卵
+        鶏もも肉
+        玉ねぎ
+    validations:
+      required: true
